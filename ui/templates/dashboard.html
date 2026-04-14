@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V75 Trading Bot Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>V75 Trading Bot</h1>
+                <span class="status-badge" id="connection-status">
+                    <span class="status-dot"></span>
+                    Connecting...
+                </span>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" id="start-btn">Start Bot</button>
+                <button class="btn btn-danger" id="stop-btn" style="display: none;">Stop Bot</button>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon balance-icon">$</div>
+                <div class="stat-content">
+                    <div class="stat-label">Account Balance</div>
+                    <div class="stat-value" id="balance">$0.00</div>
+                    <div class="stat-change positive" id="balance-change">+$0.00</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon equity-icon">💰</div>
+                <div class="stat-content">
+                    <div class="stat-label">Equity</div>
+                    <div class="stat-value" id="equity">$0.00</div>
+                    <div class="stat-change" id="equity-change">$0.00</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon profit-icon">📈</div>
+                <div class="stat-content">
+                    <div class="stat-label">Today's P&L</div>
+                    <div class="stat-value" id="daily-pnl">$0.00</div>
+                    <div class="stat-change" id="pnl-change">0%</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon trades-icon">🎯</div>
+                <div class="stat-content">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="stat-value" id="win-rate">0%</div>
+                    <div class="stat-change" id="total-trades">0 trades</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Open Positions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Open Positions</h2>
+                    <span class="badge" id="positions-count">0</span>
+                </div>
+                <div class="card-body">
+                    <div id="positions-list" class="positions-list">
+                        <div class="empty-state">No open positions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trade History -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Trades</h2>
+                    <select id="history-filter" class="filter-select">
+                        <option value="1">Today</option>
+                        <option value="7" selected>Last 7 Days</option>
+                        <option value="30">Last 30 Days</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <div id="history-list" class="history-list">
+                        <div class="empty-state">No trades yet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Chart -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Performance Chart</h2>
+            </div>
+            <div class="card-body">
+                <canvas id="performance-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Bot Configuration -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Bot Configuration</h2>
+            </div>
+            <div class="card-body">
+                <div class="config-grid" id="config-display">
+                    <div class="config-item">
+                        <span class="config-label">Max Trades/Day:</span>
+                        <span class="config-value" id="config-max-trades">-</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Risk Per Trade:</span>
+                        <span class="config-value" id="config-risk">-</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Max Positions:</span>
+                        <span class="config-value" id="config-max-pos">-</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Daily Loss Limit:</span>
+                        <span class="config-value" id="config-loss-limit">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

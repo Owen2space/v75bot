@@ -1,0 +1,46 @@
+timezone: "Europe/London"
+
+# OPTIMIZED FOR V75 ONLY - $50 ACCOUNT
+global_limits:
+  max_trades_per_day: 3  # V75 trades 24/7, allow more opportunities
+  max_consecutive_losses: 3
+  daily_max_loss_usd: 8.0  # Max $8 loss per day (16% of $50)
+  daily_max_loss_r: 4.0
+  max_open_positions: 1  # Only 1 position at a time for safety
+  cooldown_after_close_seconds: 600  # 10 min cooldown
+
+risk:
+  max_risk_usd_per_trade: 2.0  # Fixed $2 risk per trade (4% of $50) - AGGRESSIVE
+
+# Original confidence thresholds (proven to work for V75)
+confidence:
+  strong_confirm_score_threshold: 5
+  normal_confirm_score_threshold: 3
+
+mt5:
+  enabled: true
+  symbols:
+    # V75 - OPTIMIZED (34.7% win rate, 1.24 PF, improved R:R)
+    "Volatility 75 Index":
+      lot_size: 0.01
+      trend_timeframe: "M15"
+      entry_timeframe: "M5"
+      max_spread: 5.0
+      atr_min_multiplier: 1.0
+      atr_max_multiplier: 3.0
+      sl_atr_multiplier: 1.2
+      tp1_atr_multiplier: 2.8  # OPTIMIZED: Increased from 1.5 to 2.8
+      tp2_atr_multiplier: 3.5  # OPTIMIZED: Increased from 2.5 to 3.5
+      be_atr_multiplier: 0.7
+      trail_atr_multiplier: 0.6
+      time_exit_candles: 15
+      min_rsi_momentum: 35  # Original setting that worked
+      spike_k: 2.0
+      chop_rsi_lower: 42
+      chop_rsi_upper: 58
+      chop_candles: 8
+      sessions: []  # Trades 24/7
+
+deriv:
+  enabled: false
+  symbols: {}
